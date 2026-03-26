@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABOUT // SYS.ADMIN</title>
+    <meta name="description" content="About the developer.">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .terminal-window {
+            background: rgba(0,0,0,0.8);
+            border: var(--border-cyan);
+            border-radius: 5px;
+            padding: 20px;
+            position: relative;
+        }
+        .terminal-header {
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .term-btn {
+            width: 12px; height: 12px; border-radius: 50%;
+        }
+        .b-red { background: #ff5f56; }
+        .b-yel { background: #ffbd2e; }
+        .b-grn { background: #27c93f; }
+        
+        .code-line {
+            font-family: monospace;
+            color: var(--neon-green);
+            margin-bottom: 10px;
+        }
+        .code-line span { color: var(--text-primary); }
+        .code-line .string { color: var(--neon-cyan); }
+
+        .skills-container {
+            margin-top: 20px;
+        }
+        .skill {
+            margin-bottom: 15px;
+        }
+        .skill-name {
+            display: block;
+            margin-bottom: 5px;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+        }
+        .skill-bar {
+            width: 100%;
+            height: 10px;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+        .skill-fill {
+            height: 100%;
+            background: var(--neon-magenta);
+            width: 0;
+            box-shadow: 0 0 10px var(--neon-magenta);
+        }
+
+        .timeline {
+            border-left: 2px solid var(--neon-cyan);
+            padding-left: 20px;
+            margin-top: 30px;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--neon-cyan);
+            left: -27px;
+            top: 5px;
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--neon-cyan);
+        }
+        .timeline-date {
+            color: var(--neon-magenta);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        .timeline-title {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+        .timeline-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">SYS.ADMIN_</a>
+        <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="about.html" class="active">ABOUT</a></li>
+            <li><a href="projects.html">PROJECTS</a></li>
+            <li><a href="resume.html">RESUME</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <div class="container section-wrapper">
+        <h2 class="section-title">ABOUT // ME</h2>
+        
+        <div class="about-grid">
+            <div class="terminal-window" style="text-align: left;">
+                <div class="terminal-header">
+                    <div class="term-btn b-red"></div>
+                    <div class="term-btn b-yel"></div>
+                    <div class="term-btn b-grn"></div>
+                </div>
+                <div class="code-line">sys.admin@cyber-desk:~$ <span>cat identity.txt</span></div>
+                <div class="code-line">name: <span class="string">"Full-Stack Dev"</span></div>
+                <div class="code-line">status: <span class="string">"Ready for deployment"</span></div>
+                <div class="code-line">location: <span class="string">"The Grid"</span></div>
+                <br>
+                <div class="code-line">sys.admin@cyber-desk:~$ <span>./run_skills.sh</span></div>
+                <div class="skills-container">
+                    <div class="skill">
+                        <span class="skill-name">HTML / CSS / JS</span>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+                    </div>
+                    <div class="skill">
+                        <span class="skill-name">PHP & MySQL</span>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 85%; background: var(--neon-cyan); box-shadow: 0 0 10px var(--neon-cyan);"></div></div>
+                    </div>
+                    <div class="skill">
+                        <span class="skill-name">C / C++</span>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 75%; background: var(--neon-green); box-shadow: 0 0 10px var(--neon-green);"></div></div>
+                    </div>
+                    <div class="skill">
+                        <span class="skill-name">Python / AI</span>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card" style="text-align: left;">
+                <h3 style="color: var(--neon-cyan);">Experience_Log</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">2023 - PRESENT</div>
+                        <div class="timeline-title">Lead Developer @ CyberCorp</div>
+                        <div class="timeline-desc">Developing secure backend systems and high-concept frontend interfaces.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2021 - 2023</div>
+                        <div class="timeline-title">Freelance Hacker... err, Coder</div>
+                        <div class="timeline-desc">Built custom web applications and full-stack solutions for various shadow clients.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2018 - 2021</div>
+                        <div class="timeline-title">Matrix Academy</div>
+                        <div class="timeline-desc">B.S. in Computer Science. Specialized in database systems and cybersecurity loops.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

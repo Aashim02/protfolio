@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTACT // SYS.ADMIN</title>
+    <meta name="description" content="Contact form for the developer.">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 40px;
+        }
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        .contact-info {
+            text-align: left;
+        }
+        .contact-info h3 {
+            color: var(--neon-cyan);
+            margin-bottom: 20px;
+        }
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+        .contact-info p i {
+            color: var(--neon-magenta);
+            margin-right: 10px;
+        }
+        .form-group {
+            position: relative;
+        }
+        textarea.cyber-input {
+            resize: vertical;
+            min-height: 150px;
+        }
+        .submit-btn {
+            width: 100%;
+            text-align: center;
+        }
+        .glitch-contact {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        .social-links {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+        }
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .social-link:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">SYS.ADMIN_</a>
+        <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="projects.html">PROJECTS</a></li>
+            <li><a href="resume.html">RESUME</a></li>
+            <li><a href="contact.html" class="active">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <div class="container section-wrapper">
+        <h2 class="section-title">SECURE_LINK // CONTACT</h2>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3 class="glitch-contact">ESTABLISH CONNECTION</h3>
+                <p>[EMAIL] contact@cyberportfolio.test</p>
+                <p>[COMM_LINK] +1 (555) 019-8372</p>
+                <p>[LOCATION] Sector 7, The Grid</p>
+                
+                <div class="social-links">
+                    <a href="#" class="social-link" title="GitHub">GH</a>
+                    <a href="#" class="social-link" title="LinkedIn">IN</a>
+                    <a href="#" class="social-link" title="Twitter">X</a>
+                </div>
+            </div>
+
+            <div class="contact-form glass-card">
+                <form action="contact.php" method="POST">
+                    <div class="form-group">
+                        <input type="text" name="name" class="cyber-input" placeholder="ACCESS_NAME" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" class="cyber-input" placeholder="EMAIL_ADDRESS" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" class="cyber-input" placeholder="TRANSMIT_MESSAGE..." required></textarea>
+                    </div>
+                    <button type="submit" class="cyber-btn submit-btn">Send Data Packet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

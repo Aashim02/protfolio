@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-color: #050505;
+  --dark-panel: #0a0a0c;
+  --neon-cyan: #00f3ff;
+  --neon-magenta: #ff00ff;
+  --neon-green: #39ff14;
+  --text-primary: #e0e0e0;
+  --text-secondary: #8892b0;
+  --font-heading: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --border-cyan: 1px solid var(--neon-cyan);
+  --glass-bg: rgba(10, 10, 12, 0.7);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: default; /* We will use a custom cursor via JS/CSS */
+}
+
+/* Background Canvas */
+#matrix-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  opacity: 0.15;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.glitch {
+  position: relative;
+  color: var(--neon-cyan);
+  font-size: 3rem;
+  font-weight: 700;
+  text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 var(--neon-magenta);
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  left: -2px;
+  text-shadow: -2px 0 var(--neon-green);
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(10px, 9999px, 86px, 0); }
+  25% { clip: rect(34px, 9999px, 14px, 0); }
+  50% { clip: rect(82px, 9999px, 91px, 0); }
+  75% { clip: rect(51px, 9999px, 32px, 0); }
+  100% { clip: rect(29px, 9999px, 63px, 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip: rect(65px, 9999px, 100px, 0); }
+  25% { clip: rect(42px, 9999px, 52px, 0); }
+  50% { clip: rect(14px, 9999px, 21px, 0); }
+  75% { clip: rect(98px, 9999px, 73px, 0); }
+  100% { clip: rect(3px, 9999px, 83px, 0); }
+}
+
+/* Layout */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 0;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 5%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: var(--border-cyan);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav .logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--neon-cyan);
+  text-decoration: none;
+  font-weight: bold;
+  text-shadow: 0 0 5px var(--neon-cyan);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+nav ul li a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+nav ul li a:hover, nav ul li a.active {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+nav ul li a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: var(--neon-cyan);
+  transition: width 0.3s ease;
+  box-shadow: 0 0 5px var(--neon-cyan);
+}
+
+nav ul li a:hover::after, nav ul li a.active::after {
+  width: 100%;
+}
+
+/* Buttons */
+.cyber-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--neon-cyan);
+  background: transparent;
+  border: var(--border-cyan);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: 0.3s;
+  cursor: pointer;
+  box-shadow: inset 0 0 10px rgba(0, 243, 255, 0.2), 0 0 10px rgba(0, 243, 255, 0.2);
+}
+
+.cyber-btn:hover {
+  background: var(--neon-cyan);
+  color: var(--bg-color);
+  box-shadow: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-cyan);
+}
+
+.cyber-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: 0.5s;
+}
+
+.cyber-btn:hover::before {
+  left: 100%;
+}
+
+.cyber-btn-magenta {
+  color: var(--neon-magenta);
+  border: 1px solid var(--neon-magenta);
+  box-shadow: inset 0 0 10px rgba(255, 0, 255, 0.2), 0 0 10px rgba(255, 0, 255, 0.2);
+}
+.cyber-btn-magenta:hover {
+  background: var(--neon-magenta);
+  color: var(--bg-color);
+  box-shadow: 0 0 20px var(--neon-magenta), 0 0 40px var(--neon-magenta);
+}
+
+/* Custom Cursor */
+.cursor {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--neon-cyan);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: all 0.1s ease;
+  box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.cursor.click {
+  transform: translate(-50%, -50%) scale(0.5);
+  background-color: var(--neon-cyan);
+}
+
+/* Sections */
+.section-title {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--neon-cyan);
+  display: inline-block;
+  padding-bottom: 10px;
+  text-shadow: 0 0 5px var(--neon-cyan);
+}
+
+.section-wrapper {
+  text-align: center;
+}
+
+/* Input Fields */
+.cyber-input {
+  width: 100%;
+  padding: 15px;
+  background: var(--dark-panel);
+  border: 1px solid #333;
+  color: var(--neon-cyan);
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.cyber-input:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.5) inset;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav ul {
+    display: none; /* Add a hamburger menu for mobile if needed, keeping simple for now by showing as flex-column */
+  }
+}
+
+/* Glass Card */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  padding: 2rem;
+  border-radius: 5px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 243, 255, 0.4);
+  border-color: var(--neon-cyan);
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYS.ADMIN // PORTFOLIO</title>
+    <meta name="description" content="Cyberpunk themed personal developer portfolio.">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+        }
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        .typed-text {
+            color: var(--neon-magenta);
+            text-shadow: 0 0 5px var(--neon-magenta);
+        }
+        .type-cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: var(--neon-cyan);
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 49% { background-color: transparent; }
+            50%, 100% { background-color: var(--neon-cyan); }
+        }
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">SYS.ADMIN_</a>
+        <ul>
+            <li><a href="index.html" class="active">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="projects.html">PROJECTS</a></li>
+            <li><a href="resume.html">RESUME</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <div class="container hero">
+        <h1 class="glitch" data-text="HELLO, WORLD.">HELLO, WORLD.</h1>
+        <p class="subtitle">I AM A <span class="typed-text"></span><span class="type-cursor">&nbsp;</span></p>
+        <div class="hero-btns">
+            <a href="projects.html" class="cyber-btn">View Projects >_</a>
+            <a href="contact.html" class="cyber-btn cyber-btn-magenta">Connect <span style="font-size: 10px;">[~]</span></a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
